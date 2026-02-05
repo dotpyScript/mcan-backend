@@ -1,8 +1,12 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from "express";
 /**
  * Validation Middleware to check for errors
  */
-export declare const handleValidationErrors: (req: Request, res: Response, next: NextFunction) => void;
+export declare const handleValidationErrors: (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => void;
 /**
  * Login Validation Rules
  */

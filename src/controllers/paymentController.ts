@@ -149,7 +149,10 @@ export const verifyFlutterwavePayment = async (
       flutterwaveConfig,
     );
 
-    if (response.data.status !== "success" || response.data.data.status !== "successful") {
+    if (
+      response.data.status !== "success" ||
+      response.data.data.status !== "successful"
+    ) {
       res.status(400).json({
         success: false,
         message: "Payment verification failed",

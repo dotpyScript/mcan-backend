@@ -1,9 +1,11 @@
 # Payment Gateway Update: Paystack → Flutterwave
 
 ## Summary
+
 Successfully migrated the MCAN backend payment system from **Paystack** to **Flutterwave**.
 
 ## Date
+
 February 5, 2026
 
 ---
@@ -100,33 +102,36 @@ February 5, 2026
 ### API Integration Changes
 
 **Paystack:**
+
 ```typescript
 const response = await axios.post(
   "https://api.paystack.co/transaction/initialize",
   paystackData,
-  paystackConfig
+  paystackConfig,
 );
 ```
 
 **Flutterwave:**
+
 ```typescript
 const response = await axios.post(
   "https://api.flutterwave.com/v3/payments",
   flutterwaveData,
-  flutterwaveConfig
+  flutterwaveConfig,
 );
 ```
 
 ### Amount Handling
 
 - **Paystack**: Amount converted to kobo (multiply by 100)
+
   ```typescript
-  amount: Math.round(amount * 100) // Convert to kobo
+  amount: Math.round(amount * 100); // Convert to kobo
   ```
 
 - **Flutterwave**: Direct NGN amount
   ```typescript
-  amount: amount // Direct NGN value
+  amount: amount; // Direct NGN value
   ```
 
 ### Verification Logic
@@ -139,12 +144,14 @@ const response = await axios.post(
 ## Environment Variables Update
 
 ### Before
+
 ```env
 PAYSTACK_SECRET_KEY=sk_live_your_paystack_secret_key
 PAYSTACK_PUBLIC_KEY=pk_live_your_paystack_public_key
 ```
 
 ### After
+
 ```env
 FLUTTERWAVE_SECRET_KEY=sk_live_your_flutterwave_secret_key
 FLUTTERWAVE_PUBLIC_KEY=pk_live_your_flutterwave_public_key
@@ -155,10 +162,10 @@ FLUTTERWAVE_WEBHOOK_SECRET=whsec_your_webhook_secret
 
 ## API Endpoint Changes
 
-| Old Endpoint | New Endpoint |
-|---|---|
+| Old Endpoint                             | New Endpoint                                |
+| ---------------------------------------- | ------------------------------------------- |
 | `POST /api/payments/paystack/initialize` | `POST /api/payments/flutterwave/initialize` |
-| `POST /api/payments/paystack/verify` | `POST /api/payments/flutterwave/verify` |
+| `POST /api/payments/paystack/verify`     | `POST /api/payments/flutterwave/verify`     |
 
 ---
 
@@ -202,6 +209,7 @@ If migrating from existing Paystack data:
 ## Rollback Information
 
 To revert to Paystack:
+
 1. Revert TypeScript and JavaScript files from version control
 2. Restore previous `.env` configuration
 3. Revert database changes or restore from backup

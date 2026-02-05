@@ -195,13 +195,13 @@ npm test         # Run tests
 
 ## 🆘 Troubleshooting
 
-| Issue                     | Solution                                     |
-| ------------------------- | -------------------------------------------- |
-| MongoDB connection failed | Start MongoDB: `mongod` or check MONGODB_URI |
-| Cannot find module errors | Run: `npm install`                           |
-| Port 5000 in use          | Change PORT in .env                          |
-| Token expired             | Login again to get new token                 |
-| Flutterwave payment failed   | Verify FLUTTERWAVE_SECRET_KEY is correct        |
+| Issue                      | Solution                                     |
+| -------------------------- | -------------------------------------------- |
+| MongoDB connection failed  | Start MongoDB: `mongod` or check MONGODB_URI |
+| Cannot find module errors  | Run: `npm install`                           |
+| Port 5000 in use           | Change PORT in .env                          |
+| Token expired              | Login again to get new token                 |
+| Flutterwave payment failed | Verify FLUTTERWAVE_SECRET_KEY is correct     |
 
 ## 🔗 Frontend Integration
 

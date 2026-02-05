@@ -19,7 +19,7 @@ export const generateTransactionId = (): string => {
  */
 export const validatePhoneNumber = (phone: string): boolean => {
   const nigerianPhoneRegex = /^(\+234|0)[0-9]{10}$/;
-  return nigerianPhoneRegex.test(phone.replace(/\s/g, ''));
+  return nigerianPhoneRegex.test(phone.replace(/\s/g, ""));
 };
 
 /**
@@ -48,5 +48,5 @@ export const isValidEmail = (email: string): boolean => {
  * Sanitize user input
  */
 export const sanitizeInput = (input: string): string => {
-  return input.trim().replace(/[<>]/g, '');
+  return input.trim().replace(/[<>]/g, "");
 };
