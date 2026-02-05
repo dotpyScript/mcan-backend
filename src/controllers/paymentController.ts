@@ -18,19 +18,19 @@ interface DonationBody {
   phone?: string;
   address?: string;
   amount: number;
-  paymentMethod: "bank_transfer" | "paystack";
+  paymentMethod: "bank_transfer" | "flutterwave";
   remarks?: string;
 }
 
-interface PaystackInitializeBody extends DonationBody {
+interface FlutterwaveInitializeBody extends DonationBody {
   reference: string;
 }
 
 /**
- * Initialize Paystack Payment
+ * Initialize Flutterwave Payment
  */
-export const initializePaystackPayment = async (
-  req: Request<{}, {}, PaystackInitializeBody>,
+export const initializeFlutterwavePayment = async (
+  req: Request<{}, {}, FlutterwaveInitializeBody>,
   res: Response,
 ): Promise<void> => {
   try {
@@ -53,31 +53,35 @@ export const initializePaystackPayment = async (
       return;
     }
 
-    // Initialize Paystack payment
-    const paystackConfig = {
+    // Initialize Flutterwave payment
+    const flutterwaveConfig = {
       headers: {
-        Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+        Authorization: `Bearer ${process.env.FLUTTERWAVE_SECRET_KEY}`,
         "Content-Type": "application/json",
       },
     };
 
-    const paystackData = {
-      email: email,
-      amount: Math.round(amount * 100), // Convert to kobo
-      reference: reference,
-      metadata: {
-        fullName: fullName,
-        donationType: "MCAN Lodge Project",
+    const flutterwaveData = {
+      tx_ref: reference,
+      amount: amount,
+      currency: "NGN",
+      customer: {
+        email: email,
+        name: fullName,
+      },
+      customizations: {
+        title: "MCAN Lodge Project Donation",
+        description: "Donation for MCAN Lodge Project",
       },
     };
 
     const response = await axios.post(
-      "https://api.paystack.co/transaction/initialize",
-      paystackData,
-      paystackConfig,
+      "https://api.flutterwave.com/v3/payments",
+      flutterwaveData,
+      flutterwaveConfig,
     );
 
-    if (!response.data.status) {
+    if (response.data.status !== "success") {
       res.status(400).json({
         success: false,
         message: "Failed to initialize payment",
@@ -90,10 +94,10 @@ export const initializePaystackPayment = async (
       fullName,
       email,
       amount,
-      paymentMethod: "paystack",
+      paymentMethod: "flutterwave",
       paymentStatus: "pending",
-      paystackReference: reference,
-      paystackAuthorizationUrl: response.data.data.authorization_url,
+      flutterwaveReference: reference,
+      flutterwavePaymentLink: response.data.data.link,
     });
 
     await donation.save();
@@ -102,8 +106,7 @@ export const initializePaystackPayment = async (
       success: true,
       message: "Payment initialized successfully",
       data: {
-        authorizationUrl: response.data.data.authorization_url,
-        accessCode: response.data.data.access_code,
+        paymentLink: response.data.data.link,
         reference: reference,
       },
     });
@@ -117,9 +120,9 @@ export const initializePaystackPayment = async (
 };
 
 /**
- * Verify Paystack Payment
+ * Verify Flutterwave Payment
  */
-export const verifyPaystackPayment = async (
+export const verifyFlutterwavePayment = async (
   req: Request<{}, {}, { reference: string }>,
   res: Response,
 ): Promise<void> => {
@@ -134,19 +137,19 @@ export const verifyPaystackPayment = async (
       return;
     }
 
-    // Verify with Paystack
-    const paystackConfig = {
+    // Verify with Flutterwave
+    const flutterwaveConfig = {
       headers: {
-        Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+        Authorization: `Bearer ${process.env.FLUTTERWAVE_SECRET_KEY}`,
       },
     };
 
     const response = await axios.get(
-      `https://api.paystack.co/transaction/verify/${reference}`,
-      paystackConfig,
+      `https://api.flutterwave.com/v3/transactions/verify_by_reference?tx_ref=${reference}`,
+      flutterwaveConfig,
     );
 
-    if (!response.data.status || response.data.data.status !== "success") {
+    if (response.data.status !== "success" || response.data.data.status !== "successful") {
       res.status(400).json({
         success: false,
         message: "Payment verification failed",
@@ -156,7 +159,7 @@ export const verifyPaystackPayment = async (
 
     // Update donation record
     const donation = await Donation.findOneAndUpdate(
-      { paystackReference: reference },
+      { flutterwaveReference: reference },
       {
         paymentStatus: "completed",
         transactionId: response.data.data.id.toString(),
@@ -178,11 +181,11 @@ export const verifyPaystackPayment = async (
       type: "donation",
       amount: donation.amount,
       status: "completed",
-      paymentGateway: "paystack",
+      paymentGateway: "flutterwave",
       reference: generateTransactionRef(),
       gatewayReference: reference,
       metadata: {
-        paystackData: response.data.data,
+        flutterwaveData: response.data.data,
       },
     });
 

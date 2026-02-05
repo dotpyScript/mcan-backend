@@ -1,7 +1,7 @@
 /**
- * Generate unique reference for Paystack
+ * Generate unique reference for Flutterwave
  */
-export declare const generatePaystackReference: () => string;
+export declare const generateFlutterwaveReference: () => string;
 /**
  * Generate transaction reference
  */
@@ -11,7 +11,7 @@ export declare const generateTransactionId: () => string;
  */
 export declare const validatePhoneNumber: (phone: string) => boolean;
 /**
- * Format amount to kobo (for Paystack)
+ * Format amount to NGN (for Flutterwave)
  */
 export declare const formatToKobo: (amount: number) => number;
 /**

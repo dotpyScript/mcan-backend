@@ -109,7 +109,7 @@ app.use("/api/auth", authLimiter, authRoutes);
 
 // Payment Routes
 app.use("/api/payments", generalLimiter, paymentRoutes);
-app.use("/api/payments/paystack/verify", paymentLimiter);
+app.use("/api/payments/flutterwave/verify", paymentLimiter);
 
 // Contact Routes
 app.use("/api/contact", generalLimiter, contactRoutes);

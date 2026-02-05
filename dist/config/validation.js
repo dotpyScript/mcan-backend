@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.validatePasswordUpdate = exports.validatePaystackPayment = exports.validateDonation = exports.validateContact = exports.validateLogin = exports.handleValidationErrors = void 0;
+exports.validatePasswordUpdate = exports.validateFlutterwavePayment = exports.validateDonation = exports.validateContact = exports.validateLogin = exports.handleValidationErrors = void 0;
 const express_validator_1 = require("express-validator");
 /**
  * Validation Middleware to check for errors
@@ -45,13 +45,13 @@ exports.validateDonation = [
         .isFloat({ min: 100 })
         .withMessage('Amount must be at least ₦100'),
     (0, express_validator_1.body)('paymentMethod')
-        .isIn(['bank_transfer', 'paystack'])
+        .isIn(['bank_transfer', 'flutterwave'])
         .withMessage('Invalid payment method'),
 ];
 /**
- * Paystack Payment Validation
+ * Flutterwave Payment Validation
  */
-exports.validatePaystackPayment = [
+exports.validateFlutterwavePayment = [
     (0, express_validator_1.body)('fullName').notEmpty().withMessage('Full name is required'),
     (0, express_validator_1.body)('email').isEmail().withMessage('Invalid email'),
     (0, express_validator_1.body)('amount')

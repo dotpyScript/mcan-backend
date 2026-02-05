@@ -50,14 +50,14 @@ export const validateDonation = [
     .isFloat({ min: 100 })
     .withMessage('Amount must be at least ₦100'),
   body('paymentMethod')
-    .isIn(['bank_transfer', 'paystack'])
+    .isIn(['bank_transfer', 'flutterwave'])
     .withMessage('Invalid payment method'),
 ];
 
 /**
- * Paystack Payment Validation
+ * Flutterwave Payment Validation
  */
-export const validatePaystackPayment = [
+export const validateFlutterwavePayment = [
   body('fullName').notEmpty().withMessage('Full name is required'),
   body('email').isEmail().withMessage('Invalid email'),
   body('amount')

@@ -7,19 +7,19 @@ const validation_1 = require("../config/validation");
 const utils_1 = require("../config/utils");
 const router = (0, express_1.Router)();
 /**
- * POST /api/payments/paystack/initialize
- * Initialize Paystack payment
+ * POST /api/payments/flutterwave/initialize
+ * Initialize Flutterwave payment
  */
-router.post("/paystack/initialize", validation_1.validatePaystackPayment, validation_1.handleValidationErrors, (req, res, next) => {
+router.post("/flutterwave/initialize", validation_1.validateFlutterwavePayment, validation_1.handleValidationErrors, (req, res, next) => {
     // Add reference to body
-    req.body.reference = (0, utils_1.generatePaystackReference)();
+    req.body.reference = (0, utils_1.generateFlutterwaveReference)();
     next();
-}, paymentController_1.initializePaystackPayment);
+}, paymentController_1.initializeFlutterwavePayment);
 /**
- * POST /api/payments/paystack/verify
- * Verify Paystack payment
+ * POST /api/payments/flutterwave/verify
+ * Verify Flutterwave payment
  */
-router.post("/paystack/verify", paymentController_1.verifyPaystackPayment);
+router.post("/flutterwave/verify", paymentController_1.verifyFlutterwavePayment);
 /**
  * POST /api/payments/bank-transfer
  * Record bank transfer donation

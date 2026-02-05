@@ -12,7 +12,7 @@ A **production-ready, fully-featured Node.js/Express backend** for the MCAN Rive
 ✅ MongoDB + Mongoose
 ✅ JWT Authentication
 ✅ bcrypt Password Encryption
-✅ Paystack Payment Integration
+✅ Flutterwave Payment Integration
 ✅ axios HTTP Client
 ✅ Input Validation
 ✅ Security (Helmet, CORS, Rate Limiting)
@@ -77,7 +77,7 @@ models/
 
 controllers/
 ├── authController.ts           Login, profile, password
-├── paymentController.ts        Paystack & bank transfers
+├── paymentController.ts        Flutterwave & bank transfers
 └── contactController.ts        Contact management
 
 routes/
@@ -120,7 +120,7 @@ npm install
 
 # 2. Configure
 cp .env.example .env
-# Edit .env with your MongoDB URI, JWT secret, Paystack keys
+# Edit .env with your MongoDB URI, JWT secret, Flutterwave keys
 
 # 3. Start
 npm run dev
@@ -145,8 +145,8 @@ POST   /api/auth/logout             Logout
 ### 💳 Payments (6)
 
 ```
-POST   /api/payments/paystack/initialize      Start payment
-POST   /api/payments/paystack/verify          Verify payment
+POST   /api/payments/flutterwave/initialize      Start payment
+POST   /api/payments/flutterwave/verify          Verify payment
 POST   /api/payments/bank-transfer            Record bank transfer
 GET    /api/payments/donations                List donations
 GET    /api/payments/donations/:id            Get donation
@@ -190,7 +190,7 @@ GET    /api/contact/stats             Statistics
 ### Donation
 
 - Donor info, Amount, Payment method
-- Status (pending/completed/failed), Paystack reference
+- Status (pending/completed/failed), Flutterwave reference
 - Bank transfer details, Timestamps
 
 ### Contact
@@ -257,7 +257,7 @@ curl -X POST http://localhost:5000/api/auth/login \
 
 - [ ] Create initial admin user
 - [ ] Connect frontend
-- [ ] Test Paystack (sandbox)
+- [ ] Test Flutterwave (sandbox)
 - [ ] Test contact form
 
 ### This Month
@@ -293,7 +293,7 @@ curl -X POST http://localhost:5000/api/auth/login \
 │ Security:      Helmet, CORS             │
 │ Rate Limit:    express-rate-limit       │
 │ HTTP:          axios                    │
-│ Payments:      Paystack API             │
+│ Payments:      Flutterwave API             │
 │                                         │
 │ Status:        ✅ PRODUCTION READY       │
 └─────────────────────────────────────────┘
@@ -330,7 +330,7 @@ curl -X POST http://localhost:5000/api/auth/login \
    ┌───┴────┬──────────┬──────────┐
    │        │          │          │
 ┌──▼──┐ ┌──▼──┐ ┌─────▼───┐ ┌──▼──┐
-│ DB  │ │Auth │ │Paystack │ │Mail │
+│ DB  │ │Auth │ │Flutterwave │ │Mail │
 │  📦 │ │ 🔐  │ │  💳    │ │ 📧 │
 └─────┘ └─────┘ └─────────┘ └─────┘
 ```
@@ -353,7 +353,7 @@ curl -X POST http://localhost:5000/api/auth/login \
 
 - [Express.js Docs](https://expressjs.com/)
 - [Mongoose Documentation](https://mongoosejs.com/)
-- [Paystack API](https://paystack.com/docs/api/)
+- [Flutterwave API](https://flutterwave.com/en-us/developers)
 - [JWT.io](https://jwt.io/)
 - [bcrypt](https://github.com/kelektiv/node.bcrypt.js)
 
@@ -419,7 +419,7 @@ THROUGHPUT
 
 - [ ] Node.js 14+ installed
 - [ ] MongoDB Atlas setup
-- [ ] Paystack account created
+- [ ] Flutterwave account created
 - [ ] .env configured with production values
 - [ ] npm install completed
 - [ ] Build successful: `npm run build`
@@ -440,7 +440,7 @@ When ready, your backend should have:
 
 - ✅ 16 working API endpoints
 - ✅ Secure admin authentication
-- ✅ Payment processing via Paystack
+- ✅ Payment processing via Flutterwave
 - ✅ Contact form management
 - ✅ Full audit trail
 - ✅ Rate limiting

@@ -8,20 +8,20 @@ interface DonationBody {
     phone?: string;
     address?: string;
     amount: number;
-    paymentMethod: 'bank_transfer' | 'paystack';
+    paymentMethod: 'bank_transfer' | 'flutterwave';
     remarks?: string;
 }
-interface PaystackInitializeBody extends DonationBody {
+interface FlutterwaveInitializeBody extends DonationBody {
     reference: string;
 }
 /**
- * Initialize Paystack Payment
+ * Initialize Flutterwave Payment
  */
-export declare const initializePaystackPayment: (req: Request<{}, {}, PaystackInitializeBody>, res: Response) => Promise<void>;
+export declare const initializeFlutterwavePayment: (req: Request<{}, {}, FlutterwaveInitializeBody>, res: Response) => Promise<void>;
 /**
- * Verify Paystack Payment
+ * Verify Flutterwave Payment
  */
-export declare const verifyPaystackPayment: (req: Request<{}, {}, {
+export declare const verifyFlutterwavePayment: (req: Request<{}, {}, {
     reference: string;
 }>, res: Response) => Promise<void>;
 /**

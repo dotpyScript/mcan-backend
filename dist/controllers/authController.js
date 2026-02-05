@@ -8,10 +8,10 @@ const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const Admin_1 = __importDefault(require("../models/Admin"));
 // Generate JWT Token
 const generateToken = (id) => {
-    const options = {
-        expiresIn: process.env.JWT_EXPIRE || "7d",
-    };
-    return jsonwebtoken_1.default.sign({ id }, process.env.JWT_SECRET || "secret", options);
+    const secret = process.env.JWT_SECRET || "secret";
+    const expiresIn = process.env.JWT_EXPIRE || "7d";
+    const options = { expiresIn: expiresIn };
+    return jsonwebtoken_1.default.sign({ id }, secret, options);
 };
 /**
  * Admin Login

@@ -1,11 +1,11 @@
 # MCAN Rivers State - Backend API
 
-> A secure, production-ready Node.js/Express backend for the MCAN Rivers State web application with TypeScript, MongoDB, JWT authentication, and Paystack integration.
+> A secure, production-ready Node.js/Express backend for the MCAN Rivers State web application with TypeScript, MongoDB, JWT authentication, and Flutterwave integration.
 
 ## ✨ Features
 
 - 🔐 **Admin Authentication** - JWT-based with bcrypt password encryption
-- 💳 **Payment Processing** - Paystack integration + Bank transfer support
+- 💳 **Payment Processing** - Flutterwave integration + Bank transfer support
 - 📧 **Contact Management** - Form submissions with admin responses
 - 💾 **MongoDB** - Mongoose ODM with proper schemas
 - 🛡️ **Security** - Helmet, CORS, Rate Limiting, Input Validation
@@ -19,7 +19,7 @@
 
 - Node.js 14+ & npm
 - MongoDB (local or Atlas)
-- Paystack account (for payments)
+- Flutterwave account (for payments)
 
 ### Installation
 
@@ -33,7 +33,7 @@ cp .env.example .env
 # Update .env with your credentials
 # - MONGODB_URI
 # - JWT_SECRET
-# - PAYSTACK_SECRET_KEY & PAYSTACK_PUBLIC_KEY
+# - FLUTTERWAVE_SECRET_KEY & FLUTTERWAVE_PUBLIC_KEY
 
 # Start development server
 npm run dev
@@ -55,8 +55,8 @@ POST   /api/auth/logout          - Logout (protected)
 ### Payments
 
 ```
-POST   /api/payments/paystack/initialize   - Start Paystack payment
-POST   /api/payments/paystack/verify       - Verify payment
+POST   /api/payments/flutterwave/initialize   - Start Flutterwave payment
+POST   /api/payments/flutterwave/verify       - Verify payment
 POST   /api/payments/bank-transfer         - Record bank transfer
 GET    /api/payments/donations             - List donations (protected)
 GET    /api/payments/donations/:id         - Get donation (protected)
@@ -119,13 +119,14 @@ routes/
 ✅ **Input Validation** - Express-validator on all endpoints  
 ✅ **XSS Protection** - Input sanitization
 
-## 💳 Paystack Integration
+## 💳 Flutterwave Integration
 
-1. Get keys from [Paystack Dashboard](https://dashboard.paystack.com)
+1. Get keys from [Flutterwave Dashboard](https://dashboard.flutterwave.com)
 2. Add to `.env`:
    ```
-   PAYSTACK_SECRET_KEY=sk_live_xxx
-   PAYSTACK_PUBLIC_KEY=pk_live_xxx
+   FLUTTERWAVE_SECRET_KEY=sk_live_xxx
+   FLUTTERWAVE_PUBLIC_KEY=pk_live_xxx
+   FLUTTERWAVE_WEBHOOK_SECRET=whsec_xxx
    ```
 3. Frontend initializes payment, backend verifies
 
@@ -200,7 +201,7 @@ npm test         # Run tests
 | Cannot find module errors | Run: `npm install`                           |
 | Port 5000 in use          | Change PORT in .env                          |
 | Token expired             | Login again to get new token                 |
-| Paystack payment failed   | Verify PAYSTACK_SECRET_KEY is correct        |
+| Flutterwave payment failed   | Verify FLUTTERWAVE_SECRET_KEY is correct        |
 
 ## 🔗 Frontend Integration
 

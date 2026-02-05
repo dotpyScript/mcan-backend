@@ -5,10 +5,10 @@ export interface IDonation extends Document {
     phone?: string;
     address?: string;
     amount: number;
-    paymentMethod: 'bank_transfer' | 'paystack';
+    paymentMethod: 'bank_transfer' | 'flutterwave';
     paymentStatus: 'pending' | 'completed' | 'failed';
-    paystackReference?: string;
-    paystackAuthorizationUrl?: string;
+    flutterwaveReference?: string;
+    flutterwavePaymentLink?: string;
     transactionId?: string;
     remarks?: string;
     createdAt: Date;

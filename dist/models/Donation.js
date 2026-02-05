@@ -64,7 +64,7 @@ const donationSchema = new mongoose_1.Schema({
     },
     paymentMethod: {
         type: String,
-        enum: ['bank_transfer', 'paystack'],
+        enum: ['bank_transfer', 'flutterwave'],
         required: [true, 'Please specify payment method'],
     },
     paymentStatus: {
@@ -72,12 +72,12 @@ const donationSchema = new mongoose_1.Schema({
         enum: ['pending', 'completed', 'failed'],
         default: 'pending',
     },
-    paystackReference: {
+    flutterwaveReference: {
         type: String,
         unique: true,
         sparse: true,
     },
-    paystackAuthorizationUrl: String,
+    flutterwavePaymentLink: String,
     transactionId: {
         type: String,
         unique: true,
@@ -91,6 +91,6 @@ const donationSchema = new mongoose_1.Schema({
 // Index for faster queries
 donationSchema.index({ email: 1, createdAt: -1 });
 donationSchema.index({ paymentStatus: 1 });
-donationSchema.index({ paystackReference: 1 });
+donationSchema.index({ flutterwaveReference: 1 });
 exports.default = mongoose_1.default.model('Donation', donationSchema);
 //# sourceMappingURL=Donation.js.map

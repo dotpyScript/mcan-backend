@@ -13,10 +13,9 @@ interface AuthRequest extends Request {
 
 // Generate JWT Token
 const generateToken = (id: string): string => {
-  const options: SignOptions = {
-    expiresIn: process.env.JWT_EXPIRE || "7d",
-  };
-  const secret = (process.env.JWT_SECRET || "secret") as string;
+  const secret = process.env.JWT_SECRET || "secret";
+  const expiresIn = process.env.JWT_EXPIRE || "7d";
+  const options: SignOptions = { expiresIn: expiresIn as any };
   return jwt.sign({ id }, secret, options);
 };
 

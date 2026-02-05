@@ -60,7 +60,7 @@ const transactionSchema = new mongoose_1.Schema({
     },
     paymentGateway: {
         type: String,
-        enum: ['paystack', 'bank_transfer', 'internal'],
+        enum: ['flutterwave', 'bank_transfer', 'internal'],
         required: [true, 'Please specify payment gateway'],
     },
     reference: {

@@ -6,7 +6,7 @@ export interface ITransaction extends Document {
   amount: number;
   currency: string;
   status: 'pending' | 'completed' | 'failed' | 'refunded';
-  paymentGateway: 'paystack' | 'bank_transfer' | 'internal';
+  paymentGateway: 'flutterwave' | 'bank_transfer' | 'internal';
   reference: string;
   gatewayReference?: string;
   metadata?: Record<string, any>;
@@ -41,7 +41,7 @@ const transactionSchema = new Schema<ITransaction>(
     },
     paymentGateway: {
       type: String,
-      enum: ['paystack', 'bank_transfer', 'internal'],
+      enum: ['flutterwave', 'bank_transfer', 'internal'],
       required: [true, 'Please specify payment gateway'],
     },
     reference: {

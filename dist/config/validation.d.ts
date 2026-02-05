@@ -16,9 +16,9 @@ export declare const validateContact: import("express-validator").ValidationChai
  */
 export declare const validateDonation: import("express-validator").ValidationChain[];
 /**
- * Paystack Payment Validation
+ * Flutterwave Payment Validation
  */
-export declare const validatePaystackPayment: import("express-validator").ValidationChain[];
+export declare const validateFlutterwavePayment: import("express-validator").ValidationChain[];
 /**
  * Password Update Validation
  */

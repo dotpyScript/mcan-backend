@@ -1,9 +1,9 @@
 /**
  * BACKEND IMPLEMENTATION - Node.js/Express Example
  * Save this as: backend/routes/payments.js
- * 
+ *
  * SECURITY NOTES:
- * - Never expose PAYSTACK_SECRET_KEY on frontend
+ * - Never expose FLUTTERWAVE_SECRET_KEY on frontend
  * - Always verify payments on backend before processing
  * - Store transactions in database
  * - Use HTTPS in production
@@ -14,12 +14,12 @@ const axios = require("axios");
 const router = express.Router();
 
 // Environment variables (NEVER expose in frontend)
-const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
+const FLUTTERWAVE_SECRET_KEY = process.env.FLUTTERWAVE_SECRET_KEY;
 const JAIZ_BANK_ACCOUNT = process.env.JAIZ_BANK_ACCOUNT;
 
 /**
  * POST /api/verify-payment
- * Verify Paystack payment before processing donation
+ * Verify Flutterwave payment before processing donation
  */
 router.post("/verify-payment", async (req, res) => {
   try {
@@ -27,23 +27,25 @@ router.post("/verify-payment", async (req, res) => {
 
     // Validate input
     if (!reference || !fullName || !email || !amount) {
-      return res.status(400).json({ success: false, message: "Missing required fields" });
+      return res
+        .status(400)
+        .json({ success: false, message: "Missing required fields" });
     }
 
-    // Step 1: Verify payment with Paystack using backend secret key
+    // Step 1: Verify payment with Flutterwave using backend secret key
     const verificationResponse = await axios.get(
-      `https://api.paystack.co/transaction/verify/${reference}`,
+      `https://api.flutterwave.com/v3/transactions/verify_by_reference?tx_ref=${reference}`,
       {
         headers: {
-          Authorization: `Bearer ${PAYSTACK_SECRET_KEY}`,
+          Authorization: `Bearer ${FLUTTERWAVE_SECRET_KEY}`,
         },
-      }
+      },
     );
 
     const { status, data } = verificationResponse.data;
 
     // Step 2: Check if payment was successful
-    if (status !== true || data.status !== "success") {
+    if (status !== "success" || data.status !== "successful") {
       return res.status(400).json({
         success: false,
         message: "Payment verification failed",
@@ -51,7 +53,7 @@ router.post("/verify-payment", async (req, res) => {
     }
 
     // Step 3: Validate amount matches
-    if (data.amount !== parseFloat(amount) * 100) {
+    if (data.amount !== parseFloat(amount)) {
       return res.status(400).json({
         success: false,
         message: "Amount mismatch",
@@ -66,7 +68,7 @@ router.post("/verify-payment", async (req, res) => {
       amount: amount,
       address: address || null,
       paymentStatus: "completed",
-      paystackRef: data.reference,
+      flutterwaveRef: data.reference,
       processedAt: new Date(),
     };
 
@@ -95,22 +97,24 @@ module.exports = router;
 
 /**
  * SETUP INSTRUCTIONS:
- * 
+ *
  * 1. Install dependencies:
  *    npm install express axios dotenv
- * 
+ *
  * 2. Create .env file in backend:
- *    PAYSTACK_SECRET_KEY=sk_live_your_secret_key_here
+ *    FLUTTERWAVE_SECRET_KEY=sk_live_your_secret_key_here
+ *    FLUTTERWAVE_PUBLIC_KEY=pk_live_your_public_key_here
+ *    FLUTTERWAVE_WEBHOOK_SECRET=whsec_your_webhook_secret
  *    JAIZ_BANK_ACCOUNT=0009366949
  *    JAIZ_BANK_NAME=Jaiz Bank
  *    JAIZ_ACCOUNT_NAME=MCAN Lodge Project
- * 
+ *
  * 3. In your main app.js:
  *    const paymentRoutes = require('./routes/payments');
  *    app.use('/api', paymentRoutes);
- * 
- * 4. Get your Paystack keys from: https://dashboard.paystack.com
- * 
+ *
+ * 4. Get your Flutterwave keys from: https://dashboard.flutterwave.com
+ *
  * 5. Test with:
  *    curl -X POST http://localhost:3001/api/verify-payment \
  *      -H "Content-Type: application/json" \

@@ -6,10 +6,10 @@ export interface IDonation extends Document {
   phone?: string;
   address?: string;
   amount: number;
-  paymentMethod: 'bank_transfer' | 'paystack';
+  paymentMethod: 'bank_transfer' | 'flutterwave';
   paymentStatus: 'pending' | 'completed' | 'failed';
-  paystackReference?: string;
-  paystackAuthorizationUrl?: string;
+  flutterwaveReference?: string;
+  flutterwavePaymentLink?: string;
   transactionId?: string;
   remarks?: string;
   createdAt: Date;
@@ -47,7 +47,7 @@ const donationSchema = new Schema<IDonation>(
     },
     paymentMethod: {
       type: String,
-      enum: ['bank_transfer', 'paystack'],
+      enum: ['bank_transfer', 'flutterwave'],
       required: [true, 'Please specify payment method'],
     },
     paymentStatus: {
@@ -55,12 +55,12 @@ const donationSchema = new Schema<IDonation>(
       enum: ['pending', 'completed', 'failed'],
       default: 'pending',
     },
-    paystackReference: {
+    flutterwaveReference: {
       type: String,
       unique: true,
       sparse: true,
     },
-    paystackAuthorizationUrl: String,
+    flutterwavePaymentLink: String,
     transactionId: {
       type: String,
       unique: true,
@@ -77,6 +77,6 @@ const donationSchema = new Schema<IDonation>(
 // Index for faster queries
 donationSchema.index({ email: 1, createdAt: -1 });
 donationSchema.index({ paymentStatus: 1 });
-donationSchema.index({ paystackReference: 1 });
+donationSchema.index({ flutterwaveReference: 1 });
 
 export default mongoose.model<IDonation>('Donation', donationSchema);

@@ -1,7 +1,7 @@
 import { Router, Request, Response, NextFunction } from "express";
 import {
-  initializePaystackPayment,
-  verifyPaystackPayment,
+  initializeFlutterwavePayment,
+  verifyFlutterwavePayment,
   recordBankTransfer,
   getAllDonations,
   getDonationById,
@@ -9,35 +9,35 @@ import {
 } from "../controllers/paymentController";
 import { verifyToken } from "../config/authMiddleware";
 import {
-  validatePaystackPayment,
+  validateFlutterwavePayment,
   validateDonation,
   handleValidationErrors,
 } from "../config/validation";
-import { generatePaystackReference } from "../config/utils";
+import { generateFlutterwaveReference } from "../config/utils";
 
 const router = Router();
 
 /**
- * POST /api/payments/paystack/initialize
- * Initialize Paystack payment
+ * POST /api/payments/flutterwave/initialize
+ * Initialize Flutterwave payment
  */
 router.post(
-  "/paystack/initialize",
-  validatePaystackPayment,
+  "/flutterwave/initialize",
+  validateFlutterwavePayment,
   handleValidationErrors,
   (req: Request, res: Response, next: NextFunction) => {
     // Add reference to body
-    req.body.reference = generatePaystackReference();
+    req.body.reference = generateFlutterwaveReference();
     next();
   },
-  initializePaystackPayment,
+  initializeFlutterwavePayment,
 );
 
 /**
- * POST /api/payments/paystack/verify
- * Verify Paystack payment
+ * POST /api/payments/flutterwave/verify
+ * Verify Flutterwave payment
  */
-router.post("/paystack/verify", verifyPaystackPayment);
+router.post("/flutterwave/verify", verifyFlutterwavePayment);
 
 /**
  * POST /api/payments/bank-transfer

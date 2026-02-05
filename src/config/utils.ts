@@ -1,7 +1,7 @@
 /**
- * Generate unique reference for Paystack
+ * Generate unique reference for Flutterwave
  */
-export const generatePaystackReference = (): string => {
+export const generateFlutterwaveReference = (): string => {
   const timestamp = Date.now();
   const random = Math.random().toString(36).substring(2, 8);
   return `MCAN-${timestamp}-${random}`.toUpperCase();
@@ -23,7 +23,7 @@ export const validatePhoneNumber = (phone: string): boolean => {
 };
 
 /**
- * Format amount to kobo (for Paystack)
+ * Format amount to NGN (for Flutterwave)
  */
 export const formatToKobo = (amount: number): number => {
   return Math.round(amount * 100);

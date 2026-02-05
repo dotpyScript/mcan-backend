@@ -1,15 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sanitizeInput = exports.isValidEmail = exports.formatFromKobo = exports.formatToKobo = exports.validatePhoneNumber = exports.generateTransactionId = exports.generatePaystackReference = void 0;
+exports.sanitizeInput = exports.isValidEmail = exports.formatFromKobo = exports.formatToKobo = exports.validatePhoneNumber = exports.generateTransactionId = exports.generateFlutterwaveReference = void 0;
 /**
- * Generate unique reference for Paystack
+ * Generate unique reference for Flutterwave
  */
-const generatePaystackReference = () => {
+const generateFlutterwaveReference = () => {
     const timestamp = Date.now();
     const random = Math.random().toString(36).substring(2, 8);
     return `MCAN-${timestamp}-${random}`.toUpperCase();
 };
-exports.generatePaystackReference = generatePaystackReference;
+exports.generateFlutterwaveReference = generateFlutterwaveReference;
 /**
  * Generate transaction reference
  */
@@ -26,7 +26,7 @@ const validatePhoneNumber = (phone) => {
 };
 exports.validatePhoneNumber = validatePhoneNumber;
 /**
- * Format amount to kobo (for Paystack)
+ * Format amount to NGN (for Flutterwave)
  */
 const formatToKobo = (amount) => {
     return Math.round(amount * 100);

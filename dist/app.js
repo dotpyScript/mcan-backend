@@ -94,7 +94,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authLimiter, authRoutes_1.default);
 // Payment Routes
 app.use("/api/payments", generalLimiter, paymentRoutes_1.default);
-app.use("/api/payments/paystack/verify", paymentLimiter);
+app.use("/api/payments/flutterwave/verify", paymentLimiter);
 // Contact Routes
 app.use("/api/contact", generalLimiter, contactRoutes_1.default);
 // ============================================

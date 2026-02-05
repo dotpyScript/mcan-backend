@@ -5,7 +5,7 @@ export interface ITransaction extends Document {
     amount: number;
     currency: string;
     status: 'pending' | 'completed' | 'failed' | 'refunded';
-    paymentGateway: 'paystack' | 'bank_transfer' | 'internal';
+    paymentGateway: 'flutterwave' | 'bank_transfer' | 'internal';
     reference: string;
     gatewayReference?: string;
     metadata?: Record<string, any>;
